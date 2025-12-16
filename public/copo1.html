@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CO/PO Attainment Configuration</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      color: black;
+    }
+
+    body {
+      background-color: #f3f7fa;
+      padding: 20px;
+    }
+    /* CSS for CO Attainment Section */
+.co-attainment-section {
+  width: 80%; /* Adjust width to align with other elements */
+  margin: 20px auto; /* Center align and add spacing */
+  border: 1px solid #ccc; /* Add a border for clarity */
+  padding: 20px; /* Add padding inside the section */
+  background-color: #f9f9f9; /* Light background for better readability */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.co-attainment-section h2 {
+  text-align: center; /* Center align the heading */
+  font-size: 1.5em; /* Adjust font size */
+  color: #333; /* Darker color for text */
+}
+
+#coAttainmentTable {
+  width: 100%; /* Use the full width of the section */
+  border-collapse: collapse; /* Remove gaps between cells */
+  margin-top: 20px; /* Add space between the heading and the table */
+}
+
+#coAttainmentTable th,
+#coAttainmentTable td {
+  border: 1px solid #ddd; /* Light border for cells */
+  padding: 8px; /* Padding for cell content */
+  text-align: center; /* Center align content */
+}
+
+#coAttainmentTable th {
+  background-color: #4CAF50; /* Header background color */
+  
+  font-weight: bold; /* Bold text for headers */
+}
+
+#coAttainmentTable tr:nth-child(even) {
+  background-color: #f2f2f2; /* Alternating row colors */
+}
+
+#coAttainmentTable tr:hover {
+  background-color: #ddd; /* Highlight row on hover */
+}
+
+button {
+  display: block; /* Ensure button appears as a block element */
+  margin: 20px auto; /* Center align the button */
+  padding: 10px 20px; /* Add padding for the button */
+  background-color: #4CAF50; /* Button background color */
+  color: white; /* Button text color */
+  border: none; /* Remove default border */
+  border-radius: 4px; /* Rounded corners */
+  cursor: pointer; /* Change cursor to pointer on hover */
+  font-size: 1em; /* Adjust font size */
+}
+
+button:hover {
+  background-color: #45a049; /* Slightly darker green on hover */
+}
+
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 28px;
+      color: #2c3e50;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .box {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 100%;
+    }
+
+    .box h2 {
+      margin-bottom: 15px;
+      color: #34495e;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #2c3e50;
+      display: block;
+    }
+
+    .form-group input[type="file"],
+    .form-group input[type="number"],
+    .form-group select {
+      padding: 10px;
+      border: 1px solid #bdc3c7;
+      border-radius: 5px;
+      width: 100%;
+    }
+
+    #questionTable, #studentTable, #coAttainmentTable {
+      width: 100%;
+      text-align: left;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    #questionTable th, #questionTable td,
+    #studentTable th, #studentTable td,
+    #coAttainmentTable th, #coAttainmentTable td {
+      border: 1px solid #bdc3c7;
+      padding: 10px;
+    }
+
+    #questionTable th, #studentTable th, #coAttainmentTable th {
+      background-color: #ecf0f1;
+      font-weight: bold;
+    }
+
+    .save-btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      float: right;
+    }
+
+    .save-btn:hover {
+      background-color: #27ae60;
+    }
+
+    .total-row {
+      font-weight: bold;
+      background-color: #ecf0f1;
+    }
+
+    .co-attainment-section {
+      margin-top: 30px;
+    }
+
+    .co-attainment-section h2 {
+      text-align: center;
+    }
+
+    .butn {
+      background-color: #4CAF50; /* Green background */
+      color: white; /* White text */
+      padding: 10px 20px; /* Top/Bottom and Left/Right padding */
+      font-size: 16px; /* Font size */
+      border: none; /* Remove default border */
+      border-radius: 5px; /* Rounded corners */
+      cursor: pointer; /* Pointer cursor on hover */
+      text-transform: uppercase; /* Uppercase text */
+      font-weight: bold; /* Bold font */
+      transition: background-color 0.3s, transform 0.2s; /* Smooth transition */
+    }
+
+    .butn:hover {
+      background-color: #45a049; /* Darker green on hover */
+      transform: scale(1.05); /* Slight zoom effect */
+    }
+
+    .butn:active {
+      background-color: #3e8e41; /* Even darker green when clicked */
+      transform: scale(0.98); /* Slight press effect */
+    }
+
+
+
+    * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .flex-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .section {
+          
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            flex: 1;
+        }
+
+        .section h2 {
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .input-group input, .input-group button {
+            padding: 10px;
+            
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #28A745;
+           
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+           
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #1E90FF;
+          
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        td {
+            
+            font-size: 14px;
+            color: #333;
+        }
+
+        input[type="number"] {
+             width: 50px;
+            padding: 5px;
+           
+            border-radius: 4px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        input[type="number"]:focus {
+            border-color: #1E90FF;
+            outline: none;
+            box-shadow: 0 0 5px rgba(30, 144, 255, 0.5);
+        }
+
+        .results {
+            margin-top: 20px;
+        }
+
+
+
+  </style>
+</head>
+<body>
+
+  <h1>CO/PO Attainment Configuration</h1>
+
+  <div class="container">
+
+    <!-- Upload Questions Box -->
+    <div class="box">
+      <h2>Upload Questions</h2>
+      <div class="form-group">
+        <label for="uploadExcel">Upload Excel File</label>
+        <input type="file" id="uploadExcel" accept=".xlsx, .xls" />
+      </div>
+      <div class="question-list">
+        <h3>Uploaded Questions</h3>
+        <table id="questionTable">
+          <thead>
+            <tr>
+              <th>Question Number</th>
+              <th>Question</th>
+              <th>Maximum Marks</th>
+              <th>Mapped CO</th>
+              <th>Mapped PO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Rows will be dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Assessment Type Box -->
+    <div class="box">
+      <h2>Assessment Type</h2>
+      <form id="assessmentForm">
+          <div class="form-group">
+              <label for="assessment">Select Assessment Type</label>
+              <select id="assessment" name="assessment" required>
+                  <option value="#">select</option>
+                  <option value="CIE 1">CIE 1</option>
+                  <option value="CIE 2">CIE 2</option>
+                  <option value="ASSESSMENT 1">ASSESSMENT 1</option>
+                  <option value="PROJECT">PROJECT</option>
+              </select>
+          </div>
+          <div class="form-group">
+              <label for="totalStudents">Total Students Present</label>
+              <input type="number" id="totalStudents" name="totalStudents" placeholder="Enter Total Students" required>
+          </div>
+          <div class="form-group">
+              <label for="totalMarks">Total Marks</label>
+              <input type="number" id="totalMarks" name="totalMarks" placeholder="Enter Total Marks" required>
+          </div>
+          <button type="button" class="butn" onclick="submitForm()">Submit</button>
+      </form>
+  </div>
+  
+    <br>
+      <div class="form-group">
+        <label for="uploadStudentExcel">Upload Student Marks Excel File</label>
+        <input type="file" id="uploadStudentExcel" accept=".xlsx, .xls" />
+      </div>
+      <div>
+        <h3>Uploaded Student Marks</h3>
+        <table id="studentTable">
+          <thead id="studentTableHead">
+            <tr>
+              <th>Sl. No.</th>
+              <th>USN</th>
+              <!-- Dynamic Question Headers will be added here -->
+              <th>Total Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Rows will be dynamically populated -->
+          </tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td colspan="2">Total Marks Scored</td>
+              <!-- Dynamic Total Columns -->
+              <td id="totalMarksColumn"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- CO Attainment Section -->
+    <div class="co-attainment-section">
+      <h2>CO Attainment</h2>
+      <table id="coAttainmentTable">
+        <thead>
+          <tr>
+            <th>CO</th>
+            <th>Question Number</th>
+            <th>Max Marks</th>
+            <th>Total Marks Scored</th>
+            <th>CO Attainment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Rows will be dynamically populated -->
+        </tbody>
+      </table>
+    </div>
+    <button onclick="saveTableData()">Save Data</button>
+  </div>
+
+
+  <div class="container">
+    <header>
+        <h1>CO-PO Mapping</h1>
+    </header>
+
+    <!-- PO and CO Sections Side by Side -->
+    <div class="flex-container">
+        <!-- Display Fixed POs -->
+        <div class="section">
+            <h2>Program Outcomes (POs)</h2>
+            <ul>
+                <li><strong>PO1:</strong> Engineering knowledge.</li>
+                <li><strong>PO2:</strong> Problem analysis.</li>
+                <li><strong>PO3:</strong> Design/development of solutions.</li>
+                <li><strong>PO4:</strong> Conduct investigations of complex problems.</li>
+                <li><strong>PO5:</strong> Modern tool usage.</li>
+                <li><strong>PO6:</strong> The engineer and society.</li>
+                <li><strong>PO7:</strong> Environment and sustainability.</li>
+                <li><strong>PO8:</strong> Ethics.</li>
+                <li><strong>PO9:</strong> Individual and teamwork.</li>
+                <li><strong>PO10:</strong> Communication.</li>
+                <li><strong>PO11:</strong> Project management and finance.</li>
+                <li><strong>PO12:</strong> Life-long learning.</li>
+            </ul>
+        </div>
+
+        <!-- CO Entry Section -->
+        <div class="section">
+            <h2>Define COs</h2>
+            <div class="input-group">
+                <label for="coInput">Enter Course Outcome (CO):</label>
+                <input type="text" id="coInput" placeholder="E.g., CO1: Understand programming concepts">
+                <button onclick="addCO()">Add CO</button>
+            </div>
+            <div id="coList"></div>
+        </div>
+    </div>
+
+    <!-- Mapping Table -->
+    <div class="section" id="mappingSection" style="display: none;">
+        <h2>CO-PO Mapping Table</h2>
+        <form id="copoForm">
+            <table id="mappingTable">
+                <thead>
+                    <tr id="tableHeader">
+                        <th>CO</th>
+                        <th>CO Attainment (%)</th>
+                        <th>PO1</th>
+                        <th>PO2</th>
+                        <th>PO3</th>
+                        <th>PO4</th>
+                        <th>PO5</th>
+                        <th>PO6</th>
+                        <th>PO7</th>
+                        <th>PO8</th>
+                        <th>PO9</th>
+                        <th>PO10</th>
+                        <th>PO11</th>
+                        <th>PO12</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+            <button type="button" onclick="calculatePOAttainment()">Calculate PO Attainment</button>
+        </form>
+    </div>
+
+    <!-- Results Section -->
+    <div class="section results" id="results" style="display: none;">
+        <h2>PO Attainment Results</h2>
+        <div id="resultOutput"></div>
+    </div>
+</div>
+
+  <button class="save-btn" onclick="saveConfiguration()">Save Configuration</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+
+function submitForm() {
+    // Collect form data
+    const formData = new FormData(document.getElementById('assessmentForm'));
+
+    fetch('insert_data.php', {
+        method: 'POST',
+        body: formData,
+    })
+    .then(response => response.json())
+    .then(result => {
+        if (result.success) {
+            alert('Data saved successfully');
+        } else {
+            alert('Failed to save data: ' + result.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while saving data.');
+    });
+}
+
+
+
+function collectTableData() {
+    const table = document.getElementById("coAttainmentTable");
+    const rows = table.querySelectorAll("tbody tr");
+    const data = [];
+
+    rows.forEach(row => {
+        const cols = row.querySelectorAll("td");
+        const rowData = {
+            co: cols[0].innerText,
+            questionNumber: cols[1].innerText,
+            maxMarks: parseInt(cols[2].innerText, 10),
+            totalMarksScored: parseInt(cols[3].innerText, 10),
+            coAttainment: parseFloat(cols[4].innerText)
+        };
+        data.push(rowData);
+    });
+
+    return data;
+}
+
+function saveTableData() {
+    const data = collectTableData();
+
+    fetch('save_co_attainment.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(result => {
+        console.log(result.message || result.error);
+        alert(result.message || result.error);
+    })
+    .catch(error => {
+        console.error('Error saving data:', error);
+    });
+}
+
+
+
+
+const coList = [];
+
+// Function to add CO
+function addCO() {
+    const coInput = document.getElementById("coInput").value.trim();
+    if (coInput) {
+        coList.push(coInput);
+        document.getElementById("coInput").value = "";
+        displayCOs();
+        generateMappingTable();
+    }
+}
+
+// Display COs
+function displayCOs() {
+    const coListDiv = document.getElementById("coList");
+    coListDiv.innerHTML = `<h3>Defined COs:</h3><ul>${coList.map(co => `<li>${co}</li>`).join("")}</ul>`;
+}
+
+// Generate Mapping Table
+function generateMappingTable() {
+    if (coList.length > 0) {
+        const tableBody = document.getElementById("tableBody");
+
+        // Clear previous table
+        tableBody.innerHTML = "";
+
+        // Add CO rows
+        coList.forEach((co, index) => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${co}</td>
+                <td><input type="number" id="co${index + 1}Attainment" min="0" max="100" value="70"></td>
+                ${Array.from({ length: 12 }, (_, poIndex) =>
+                    `<td><input type="number" id="co${index + 1}po${poIndex + 1}" min="0" max="3" value="0"></td>`
+                ).join("")}
+            `;
+            tableBody.appendChild(row);
+        });
+
+        // Show the mapping section
+        document.getElementById("mappingSection").style.display = "block";
+    }
+}
+
+// Calculate PO Attainment
+function calculatePOAttainment() {
+    const coAttainments = [];
+    const mappingMatrix = [];
+
+    // Collect CO attainments and mappings
+    coList.forEach((_, index) => {
+        const coAttainment = parseFloat(
+            document.getElementById(`co${index + 1}Attainment`).value
+        );
+        const poValues = Array.from({ length: 12 }, (_, poIndex) =>
+            parseFloat(document.getElementById(`co${index + 1}po${poIndex + 1}`).value)
+        );
+
+        coAttainments.push(coAttainment);
+        mappingMatrix.push(poValues);
+    });
+
+    // Calculate PO attainments
+    const poAttainments = Array.from({ length: 12 }, (_, poIndex) =>
+        coAttainments.reduce(
+            (sum, coAtt, coIndex) => sum + coAtt * (mappingMatrix[coIndex][poIndex] / 3),
+            0
+        ) / coList.length
+    );
+
+    // Display results
+    const resultOutput = document.getElementById("resultOutput");
+    resultOutput.innerHTML = `
+        <ul>
+            ${poAttainments.map(
+                (poAtt, index) =>
+                    `<li><strong>PO${index + 1}:</strong> ${poAtt.toFixed(2)}%</li>`
+            ).join("")}
+        </ul>
+    `;
+
+    document.getElementById("results").style.display = "block";
+}
+
+    const questions = [];
+    const studentMarks = [];
+    const coAttainment = {};
+
+    document.getElementById('uploadExcel').addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+          const jsonData = XLSX.utils.sheet_to_json(worksheet);
+
+          questions.length = 0;
+          jsonData.forEach(row => {
+            questions.push({
+              number: row['Question Number'],
+              text: row['Question'],
+              marks: row['Maximum Marks'],
+              co: row['Mapped CO'],
+              po: row['Mapped PO']
+            });
+          });
+
+          renderQuestions();
+          updateStudentTableHeaders();
+          generateCOAttainment();
+        };
+        reader.readAsArrayBuffer(file);
+      }
+    });
+
+    function renderQuestions() {
+      const questionTableBody = document.querySelector('#questionTable tbody');
+      questionTableBody.innerHTML = '';
+
+      questions.forEach(q => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${q.number}</td>
+          <td>${q.text}</td>
+          <td>${q.marks}</td>
+          <td>${q.co}</td>
+          <td>${q.po}</td>
+        `;
+        questionTableBody.appendChild(row);
+      });
+    }
+
+    function updateStudentTableHeaders() {
+      const headerRow = document.querySelector('#studentTableHead tr');
+      headerRow.innerHTML = `<th>Sl. No.</th><th>USN</th>`;
+      questions.forEach(q => {
+        const th = document.createElement('th');
+        th.textContent = q.number;
+        headerRow.appendChild(th);
+      });
+      headerRow.innerHTML += `<th>Total Marks</th>`;
+    }
+
+    document.getElementById('uploadStudentExcel').addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+          const jsonData = XLSX.utils.sheet_to_json(worksheet);
+
+          studentMarks.length = 0;
+          jsonData.forEach((row, index) => {
+            const student = { slNo: index + 1, usn: row['USN'], marks: [], total: 0 };
+            questions.forEach(q => {
+              const mark = row[q.number] || 0;
+              student.marks.push(mark);
+              student.total += parseFloat(mark);
+            });
+            studentMarks.push(student);
+          });
+
+          renderStudentMarks();
+          calculateTotalMarks();
+          generateCOAttainment();
+        };
+        reader.readAsArrayBuffer(file);
+      }
+    });
+
+    function renderStudentMarks() {
+      const tbody = document.querySelector('#studentTable tbody');
+      tbody.innerHTML = '';
+
+      studentMarks.forEach(s => {
+        const row = document.createElement('tr');
+        row.innerHTML = ` 
+          <td>${s.slNo}</td>
+          <td>${s.usn}</td>
+          ${s.marks.map(mark => `<td>${mark}</td>`).join('')}
+          <td>${s.total}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function calculateTotalMarks() {
+      const totals = Array(questions.length).fill(0);
+      studentMarks.forEach(s => {
+        s.marks.forEach((mark, i) => totals[i] += parseFloat(mark));
+      });
+
+      const footerRow = document.querySelector('#studentTable tfoot .total-row');
+      footerRow.innerHTML = `<td colspan="2">Total Marks Scored</td>`;
+      totals.forEach(t => footerRow.innerHTML += `<td>${t}</td>`);
+      footerRow.innerHTML += `<td></td>`;
+    }
+
+    function generateCOAttainment() {
+      const coTableBody = document.querySelector('#coAttainmentTable tbody');
+      coTableBody.innerHTML = '';
+
+      const coScores = {};
+
+      studentMarks.forEach(s => {
+        questions.forEach((q, index) => {
+          if (!coScores[q.co]) {
+            coScores[q.co] = { totalMarks: 0, totalScored: 0 };
+          }
+          coScores[q.co].totalMarks += parseFloat(q.marks);
+          coScores[q.co].totalScored += parseFloat(s.marks[index]);
+        });
+      });
+
+      Object.keys(coScores).forEach(co => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${co}</td>
+          <td>${questions.filter(q => q.co === co).map(q => q.number).join(', ')}</td>
+          <td>${questions.filter(q => q.co === co).map(q => q.marks).reduce((a, b) => parseFloat(a) + parseFloat(b), 0)}</td>
+          <td>${coScores[co].totalScored}</td>
+          <td>${(coScores[co].totalScored / coScores[co].totalMarks * 100).toFixed(2)}%</td>
+        `;
+        coTableBody.appendChild(row);
+      });
+    }
+
+    function saveConfiguration() {
+    // Perform your saving logic here (e.g., form submission, saving to a database, etc.)
+    // For this example, we are assuming the saving is done successfully.
+
+    // Show success message
+    alert("Data saved successfully!");
+
+    // After showing the alert, redirect to mapping.html
+    window.location.href = "Faculty Dashboard.html";  // Redirect to mapping.html page
+}
+
+  </script>
+
+</body>
+</html>

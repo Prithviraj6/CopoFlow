@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CO Attainment Form</title>
+</head>
+<body>
+    <form action="insert.php" method="POST">
+        <label for="co">CO:</label>
+        <input type="text" name="co" required><br>
+
+        <label for="question_number">Question Number:</label>
+        <input type="number" name="question_number" required><br>
+
+        <label for="max_marks">Max Marks:</label>
+        <input type="number" name="max_marks" required><br>
+
+        <label for="total_marks_scored">Total Marks Scored:</label>
+        <input type="number" name="total_marks_scored" required><br>
+
+        <label for="co_attainment">CO Attainment:</label>
+        <input type="number" step="0.01" name="co_attainment" required><br>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

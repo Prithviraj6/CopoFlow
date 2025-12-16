@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Dashboard</title>
+  <style>
+    /* Reset and Basic Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background-color: #f0f4f8;
+    }
+
+    /* Sidebar Styles */
+  /* Sidebar Styles */
+.sidebar {
+  width: 250px;
+  background-color: #2c3e50;
+  color: #fff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  position: fixed; /* Fixed position for toggling */
+  top: 60px; /* Adjust for navbar */
+  left: 0;
+  height: calc(100vh - 60px); /* Adjust for navbar */
+  transform: translateX(-100%); /* Initially hidden off-screen */
+  transition: transform 0.3s; /* Smooth slide in/out */
+}
+
+/* Sidebar visible state */
+.sidebar.active {
+  transform: translateX(0); /* Move sidebar into view */
+}
+
+
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .sidebar ul {
+      list-style-type: none;
+    }
+
+    .sidebar ul li {
+      margin: 15px 0;
+    }
+
+    .sidebar ul li a {
+      text-decoration: none;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      transition: background-color 0.3s;
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      background-color: #34495e;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    /* Main Content Styles */
+    .content {
+      flex-grow: 1;
+      padding: 20px;
+    }
+
+    .header {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 24px;
+    }
+
+    /* Profile Card Styles */
+    .profile-section {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 80%;
+      max-width: 800px;
+    }
+
+    .profile-pic {
+      border-radius: 50%;
+      width: 150px;
+      height: 150px;
+      margin-right: 30px;
+    }
+
+    .profile-info h2 {
+      margin-bottom: 10px;
+    }
+
+    .profile-info p {
+      margin: 5px 0;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Course Table Styles */
+    .course-section {
+      margin-top: 20px;
+    }
+
+    .course-section h2 {
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .add-course-btn {
+      padding: 10px 20px;
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .add-course-btn:hover {
+      background-color: #27ae60;
+    }
+
+    .course-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background-color: #fff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .course-table th, .course-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .course-table th {
+      background-color: #2c3e50;
+      color: white;
+    }
+
+    .view-btn {
+      padding: 8px 12px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .view-btn:hover {
+      background-color: #2980b9;
+    }
+
+    .delete-btn {
+      background-color: #e74c3c;
+    }
+
+    .delete-btn:hover {
+      background-color: #c0392b;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: white;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+      z-index: 1000;
+    }
+
+    .modal.active {
+      display: block;
+    }
+
+    .modal-header {
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .modal button {
+      padding: 10px;
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .modal button:hover {
+      background-color: #27ae60;
+    }
+
+    /* Navbar Styles */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background-color: rgba(44, 62, 80, 0.8); /* Transparent background */
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  color: white;
+}
+
+.navbar h1 {
+  margin-left: 10px;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.menu-btn:focus {
+  outline: none;
+}
+
+/* Adjust main layout to accommodate navbar */
+body {
+  padding-top: 60px; /* Add space for the navbar */
+}
+
+/* Sidebar hidden state */
+.sidebar.hidden {
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+}
+
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    <h1>Faculty Dashboard</h1>
+  </header>
+  
+
+  <!-- Sidebar Section -->
+  <aside class="sidebar">
+    <h2></h2>
+    <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="#" class="active"><i class="fas fa-user"></i> Profile</a></li>
+      <li><a href="#"><i class="fas fa-book"></i> Courses</a></li>
+      <li><a href="year.html"><i class="fas fa-book"></i> Year Wise List</a></li>
+      <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+      <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content Section -->
+  <main class="content">
+    <header class="header">
+      <h1>Welcome, Faculty Member</h1>
+    </header>
+
+    <!-- Courses Section -->
+    <section class="course-section">
+      <h2>Courses
+        <button class="add-course-btn" onclick="openModal()">Add Course</button>
+      </h2>
+      <table class="course-table" id="courseTable">
+        <thead>
+          <tr>
+            <th>Sl. No</th>
+            <th>Academic Year</th>
+            <th>Course Name</th>
+            <th>Credits</th>
+            <th>Semester</th>
+            <th>Division</th>
+            <th>CO/PO Attachment</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Course Modal -->
+    <div class="modal" id="modal">
+      <div class="modal-header">Add/Edit Course</div>
+      <input type="text" id="academicYear" placeholder="Academic Year">
+      <input type="text" id="courseName" placeholder="Course Name">
+      <input type="number" id="credits" placeholder="Credits">
+      <input type="text" id="semester" placeholder="Semester">
+      <input type="text" id="division" placeholder="Division">
+      <button onclick="saveCourse()">Save Course</button>
+      
+    </div>
+
+    <!-- CO/PO Modal -->
+    <div class="modal" id="coPoModal">
+      <div class="modal-header">Attach CO/PO</div>
+      <button onclick="openAttainmentConfig()">Open CO/PO Attainment Configuration</button>
+    </div>
+  </main>
+
+  <script>
+    let courseCount = 0;
+    let editingRow = null;
+    let coPoRow = null;
+
+    function openModal() {
+      document.getElementById('modal').classList.add('active');
+      resetForm();
+    }
+
+    function resetForm() {
+      editingRow = null;
+      document.getElementById('academicYear').value = '';
+      document.getElementById('courseName').value = '';
+      document.getElementById('credits').value = '';
+      document.getElementById('semester').value = '';
+      document.getElementById('division').value = '';
+    }
+    function saveCourse() {
+    const academicYear = document.getElementById('academicYear').value;
+    const courseName = document.getElementById('courseName').value;
+    const credits = document.getElementById('credits').value;
+    const semester = document.getElementById('semester').value;
+    const division = document.getElementById('division').value;
+
+    // Prepare form data
+    const formData = new FormData();
+    formData.append('academicYear', academicYear);
+    formData.append('courseName', courseName);
+    formData.append('credits', credits);
+    formData.append('semester', semester);
+    formData.append('division', division);
+
+    // Send data to PHP
+    fetch('save_course.php', {
+        method: 'POST',
+        body: formData
+    })
+        .then(response => response.json())
+        .then(result => {
+            if (result.status === 'success') {
+                alert(result.message);
+                addRowToTable(academicYear, courseName, credits, semester, division);
+            } else {
+                alert(result.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+
+    document.getElementById('modal').classList.remove('active');
+    resetForm();
+  }
+  function addRowToTable(academicYear, courseName, credits, semester, division) {
+    console.log('Adding row to table:', academicYear, courseName, credits, semester, division);
+
+    const table = document.getElementById('courseTable').getElementsByTagName('tbody')[0];
+    const row = table.insertRow();
+    row.insertCell(0).textContent = ++courseCount;
+    row.insertCell(1).textContent = academicYear;
+    row.insertCell(2).textContent = courseName;
+    row.insertCell(3).textContent = credits;
+    row.insertCell(4).textContent = semester;
+    row.insertCell(5).textContent = division;
+    row.insertCell(6).innerHTML = '<button class="view-btn" onclick="openCOPOModal(this)">Attach CO/PO</button>';
+    row.insertCell(7).innerHTML = '<button class="view-btn" onclick="editCourse(this)">Edit</button> <button class="view-btn delete-btn" onclick="deleteCourse(this)">Delete</button>';
+}
+
+    function editCourse(button) {
+      editingRow = button.closest('tr');
+      document.getElementById('modal').classList.add('active');
+
+      document.getElementById('academicYear').value = editingRow.cells[1].textContent;
+      document.getElementById('courseName').value = editingRow.cells[2].textContent;
+      document.getElementById('credits').value = editingRow.cells[3].textContent;
+      document.getElementById('semester').value = editingRow.cells[4].textContent;
+      document.getElementById('division').value = editingRow.cells[5].textContent;
+    }
+
+    function deleteCourse(button) {
+      const row = button.closest('tr');
+      row.remove();
+      courseCount--;
+    }
+
+    function openCOPOModal(button) {
+      coPoRow = button.closest('tr');
+      document.getElementById('coPoModal').classList.add('active');
+    }
+
+    function saveCOPO() {
+      const coInput = document.getElementById('coInput').value;
+      const poInput = document.getElementById('poInput').value;
+
+      if (coPoRow) {
+        coPoRow.cells[6].innerHTML = `<strong>CO:</strong> ${coInput} <br> <strong>PO:</strong> ${poInput}`;
+      }
+
+      document.getElementById('coPoModal').classList.remove('active');
+      resetCOPOModal();
+    }
+
+    function resetCOPOModal() {
+      document.getElementById('coInput').value = '';
+      document.getElementById('poInput').value = '';
+    }
+    function openAttainmentConfig() {
+    // Get the values from the dashboard (assuming you collect them here)
+    const courseName = document.getElementById('courseName').value || 'Sample Course';
+    const semester = document.getElementById('semester').value || 'Semester 1';
+    const academicYear = document.getElementById('academicYear').value || '2023-24';
+    const credits = document.getElementById('credits').value || 3;
+
+    // Store them in localStorage
+    localStorage.setItem('courseName', courseName);
+    localStorage.setItem('semester', semester);
+    localStorage.setItem('academicYear', academicYear);
+    localStorage.setItem('credits', credits);
+
+    // Redirect to the CO/PO Attainment page
+    window.location.href = 'copo1.html'; // Use the correct path
+    
+  }
+
+  function toggleSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  sidebar.classList.toggle('active'); // Toggle the 'active' class
+}
+
+
+
+  </script>
+
+</body>
+</html>

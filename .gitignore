@@ -1,0 +1,18 @@
+# Private / Personal Data
+private/
+/private
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Dependencies
+vendor/
+node_modules/
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# Local Config (Optional - uncomment if you want to ignore local config)
+# config/config.php

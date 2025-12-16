@@ -1,0 +1,290 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Raleway', sans-serif;
+    line-height: 1.6;
+    background: linear-gradient(to bottom, #f9f9f9, #ffffff);
+    color: #333;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background-color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center; /* Align logo and text vertically */
+    gap: 10px; /* Add spacing between logo and text */
+    font-family: 'Raleway', sans-serif; /* Optional: Match font */
+    font-size: 1.5rem; /* Optional: Adjust text size */
+    color: #2D2D2D; /* Optional: Text color */
+}
+
+.logo_img {
+    width: 50px; /* Adjust logo width */
+    height: auto; /* Maintain aspect ratio */
+}
+
+.logo span {
+    color: #555;
+}
+
+.header nav a {
+    margin: 0 1rem;
+    text-decoration: none;
+    padding: 15px;
+    color: #555;
+    transition: color 0.3s;
+}
+
+.header nav a:hover {
+    color: #ffffff;
+    padding: 15px;
+    background-color: #78b3ce;
+    border-radius: 50px;
+}
+
+.cta-btn {
+    background-color: #78b3ce;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cta-btn:hover {
+    background-color: #78b3ce;
+}
+
+/* General Button Styles */
+button {
+    font-family: 'Raleway', sans-serif;
+    border: none;
+    cursor: pointer;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out;
+    display: inline-block;
+}
+
+/* Primary Button (Explore Features) */
+.primary-btn {
+    background-color: #FFD700;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.primary-btn:hover {
+    background-color: #5e9bb2;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Secondary Button (Learn More) */
+.secondary-btn {
+    background-color: #FFD700;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.secondary-btn:hover {
+    background-color: #5e9bb2;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Align Buttons in the Hero Section */
+.hero-cta {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.hero-cta button {
+    flex: 1;
+}
+
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 3rem;
+    background: linear-gradient(to right, #78b3ce, #1A395B);
+    color: white;
+    border-radius: 15px;
+    margin: 2rem;
+}
+
+.hero-content {
+    max-width: 50%;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.hero-content h1 span {
+    color: #FFD700;
+}
+
+.hero-content p {
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.search-bar {
+    display: flex;
+    margin-bottom: 1rem;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 50px 0 0 50px;
+}
+
+.search-bar button {
+    padding: 0.8rem 1.5rem;
+    background-color: #FFD700;
+    color: white;
+    border: none;
+    border-radius: 0 50px 50px 0;
+    cursor: pointer;
+}
+
+/* Statistics Section */
+.statistics {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+}
+
+.stat-card {
+    text-align: center;
+    padding: 20px; /* Increased padding for more space inside cards */
+    background: linear-gradient(to right, #78b3ce, #1A395B);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* Deeper shadow for more contrast */
+    border-radius: 20px; /* Slightly larger border radius */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition */
+    width: 100%; /* Full width on smaller screens */
+    max-width: 475px; /* Maximum width for the cards */
+    margin: 1rem; /* Margin around each card */
+}
+
+.stat-card:hover {
+    transform: translateY(-10px); /* Lift effect */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15); /* Deeper shadow on hover */
+}
+
+.stat-card h2 {
+    font-size: 2.5rem; /* Larger font size for headings */
+    color: #FFD700; /* Accent color */
+    margin-bottom: 1rem; /* Space between heading and number */
+    font-weight: 600; /* Bold text for emphasis */
+}
+
+.stat-card p {
+    font-size: 1.25rem; /* Slightly larger text for readability */
+    color: #ffffff; /* Darker text color for contrast */
+    font-weight: 400; /* Regular weight for description */
+}
+
+/* Features Section */
+.features {
+    padding: 2rem;
+    background: white;
+    border-radius: 15px;
+    margin: 2rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.features h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: #78b3ce;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: white;
+    margin-top: 2rem;
+}
+/* Style for Login Button */
+.login-btn {
+    background-color: #f4f4f4;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 10px 20px;
+    border-radius: 10x;
+    font-size: 14px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.login-btn:hover {
+    background-color:  #FFD700;;
+    color: white;
+}
+
+/* Style for Get Started Button */
+
+
+.cta-btn:hover {
+    background-color:#FFD700;
+    transform: scale(1.05);
+}
+
+/* Adjust Header Layout */
+.header-buttons {
+    display: flex;
+    align-items: center;
+}
